@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0b; 
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Hujan Hati */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            top: -20px;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+
+        /* Kontainer Utama */
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Frame Foto Estetik */
+        .foto-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; /* Membuat foto jadi bulat */
+            border: 4px solid #ff4d6d;
+            margin: 0 auto 20px auto;
+            object-fit: cover; /* Agar foto tidak gepeng */
+            box-shadow: 0 0 15px #ff4d6d;
+        }
+
+        h2 { color: #ff4d6d; font-size: 22px; }
+        p { color: #ffffff; line-height: 1.6; font-size: 15px; }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        audio { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="slide active" id="slide1">
+            <img src="https://i.imgur.com/1Ax4W0b.png" class="foto-frame" alt="Foto Kita">
+            <h2>Peringatan! ⚠️</h2>
+            <p>Ada virus yang terdeteksi di foto ini. Klik buat dapet penawarnya!</p>
+            <button class="btn" onclick="nextSlide(2); playMusic()">Buka Penawar ✨</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <img src="https://i.imgur.com/BI6LZ0b.png" class="foto-frame" alt="Foto Kamu">
+            <h2>Apology...</h2>
+            <p>Makasih ya buat semuanya,maaf aku bukan Laki Laki Romantis yang bisa kasih bunga dan coklat</p>
+            <button class="btn" onclick="nextSlide(3)">Lanjut Dong...</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <img src="https://i.imgur.com/KfuQr4s.png" class="foto-frame" alt="Foto Sayang">
+            <h2>Happy Valentine! ❤️</h2>
+            <p>"Selamat Hari Valentine Sayangkuu"</p>
+            <button class="btn" onclick="location.reload()">Ulangi Virusnya 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        function nextSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + n).classList.add('active');
+        }
+
+        function playMusic() {
+            document.getElementById('music').play();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
